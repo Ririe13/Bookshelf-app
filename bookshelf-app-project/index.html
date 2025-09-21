@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf App</title>
+    <link rel="stylesheet" href="style.css?v=1.1" />
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Bookshelf App</h1>
+    </header>
+    <div class="container">
+      <main>
+        <!-- Form Tambah Buku -->
+        <section>
+          <h2 class="center-text">Tambah Buku Baru</h2>
+          <form id="bookForm" data-testid="bookForm">
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <label for="bookFormTitle">Judul</label>
+              <input
+                id="bookFormTitle"
+                type="text"
+                required
+                data-testid="bookFormTitleInput"
+              />
+
+              <label for="bookFormAuthor">Penulis</label>
+              <input
+                id="bookFormAuthor"
+                type="text"
+                required
+                data-testid="bookFormAuthorInput"
+              />
+
+              <label for="bookFormYear">Tahun</label>
+              <input
+                id="bookFormYear"
+                type="number"
+                required
+                data-testid="bookFormYearInput"
+              />
+
+              <div
+                class="checkbox-container"
+                style="display: flex; align-items: center"
+              >
+                <label for="bookFormIsComplete" style="margin-right: 10px"
+                  >Selesai dibaca</label
+                >
+                <input
+                  id="bookFormIsComplete"
+                  type="checkbox"
+                  data-testid="bookFormIsCompleteCheckbox"
+                />
+              </div>
+
+              <button
+                id="bookFormSubmit"
+                type="submit"
+                data-testid="bookFormSubmitButton"
+              >
+                Masukkan Buku ke rak <span>Belum selesai dibaca</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Form Cari Buku -->
+        <section>
+          <h2 class="center-text">Cari Buku</h2>
+          <form id="searchBook" data-testid="searchBookForm">
+            <label for="searchBookTitle">Judul</label>
+            <input
+              id="searchBookTitle"
+              type="text"
+              data-testid="searchBookFormTitleInput"
+            />
+            <button
+              id="searchSubmit"
+              type="submit"
+              data-testid="searchBookFormSubmitButton"
+            >
+              Cari
+            </button>
+          </form>
+        </section>
+
+        <!-- Buku Belum Selesai Dibaca -->
+        <section>
+          <h2>Belum selesai dibaca</h2>
+          <div
+            class="incomplete-container"
+            id="incompleteBookList"
+            data-testid="incompleteBookList"
+          ></div>
+        </section>
+
+        <!-- Buku Selesai Dibaca -->
+        <section>
+          <h2>Selesai dibaca</h2>
+          <div
+            class="complete-container"
+            id="completeBookList"
+            data-testid="completeBookList"
+          ></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
